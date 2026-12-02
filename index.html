@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24152f">
+<title>Ubuntu Web PRO</title>
+<style>
+:root{color-scheme:dark;--glass:rgba(25,20,35,.76);--line:rgba(255,255,255,.15)}
+*{box-sizing:border-box}body{margin:0;height:100vh;overflow:hidden;font:14px system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;background:radial-gradient(ellipse at 75% 25%,#b34d28 0,transparent 35%),radial-gradient(ellipse at 25% 75%,#5b235c 0,transparent 42%),linear-gradient(135deg,#17142c,#352044 55%,#a13d24)}
+.top{height:34px;background:rgba(15,12,22,.72);backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:12px}.top button,.dock button,.appgrid button{border:0;color:white;background:transparent;cursor:pointer}.workspace{height:calc(100vh - 34px);display:flex;align-items:flex-end;padding:16px 18px 22px}.dock{display:flex;gap:10px;padding:10px 13px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(24px);border-radius:18px;margin:0 auto 0 0;box-shadow:0 15px 50px #0005}.dock button{width:48px;height:48px;border-radius:12px;font-size:25px}.dock button:hover,.appgrid button:hover{background:#ffffff20}.window{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(680px,calc(100vw - 36px));min-height:300px;border:1px solid var(--line);border-radius:16px;background:rgba(28,23,37,.88);backdrop-filter:blur(28px);box-shadow:0 24px 80px #0008;overflow:hidden}.titlebar{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#ffffff0b}.dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;background:#777}.dots i:first-child{background:#ff6058}.dots i:nth-child(2){background:#ffbd2e}.dots i:nth-child(3){background:#28c840}.content{padding:28px}.content h1{font-size:28px;margin:0 0 8px}.muted{color:#c6bdce}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}.card{padding:16px;border-radius:12px;background:#ffffff0c;border:1px solid #ffffff14}.card b{display:block;font-size:20px;margin-bottom:6px}.launch{position:absolute;right:20px;top:52px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--glass);backdrop-filter:blur(24px);display:none;width:260px}.launch.show{display:block}.appgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.appgrid button{padding:12px 4px;border-radius:10px}.appgrid span{display:block;font-size:25px;margin-bottom:5px}.clock{font-variant-numeric:tabular-nums}@media(max-width:520px){.cards{grid-template-columns:1fr}.window{top:43%}.content{padding:20px}.dock{gap:3px;padding:7px}.dock button{width:42px;height:44px}.top{padding:0 8px}}
+</style>
+</head>
+<body>
+<header class="top"><button id="activities">活動</button><span id="date">Ubuntu Web PRO</span><span class="clock" id="clock">--:--</span></header>
+<main class="workspace">
+<section class="window" id="welcome">
+<div class="titlebar"><span>Ubuntu Web PRO · 桌面</span><div class="dots"><i></i><i></i><i></i></div></div>
+<div class="content"><div class="muted">歡迎使用</div><h1>Ubuntu Web PRO</h1><p class="muted">以 Ubuntu GNOME 為靈感的網頁桌面體驗。這是可在瀏覽器執行的桌面介面原型。</p>
+<div class="cards"><div class="card"><b>🌐</b>網頁桌面<small class="muted">GitHub Pages 靜態託管</small></div><div class="card"><b>⌨️</b>Linux 開發<small class="muted">透過 Codespaces 使用</small></div><div class="card"><b>📱</b>跨裝置<small class="muted">支援桌面與平板</small></div></div>
+<p class="muted" style="margin-top:22px">提示：點選左下方 Ubuntu 圖示，開啟應用程式選單。</p></div>
+</section>
+<nav class="dock"><button title="應用程式" id="apps">⊞</button><button title="檔案" onclick="showApp('檔案','📁 檔案管理員介面即將加入此專案。')">📁</button><button title="終端機" onclick="showApp('終端機','真正的 Linux 指令請在 GitHub Codespaces 的 Terminal 執行。')">▣</button><button title="設定" onclick="showApp('設定','Ubuntu Web PRO 桌面設定。')">⚙️</button></nav>
+</main>
+<aside class="launch" id="launcher"><b>應用程式</b><div class="appgrid" style="margin-top:12px"><button onclick="showApp('網頁','瀏覽器功能可在後續版本加入。')"><span>🌐</span>網頁</button><button onclick="showApp('檔案','檔案管理員介面即將加入。')"><span>📁</span>檔案</button><button onclick="showApp('終端機','請在 Codespaces Terminal 執行 Linux 指令。')"><span>▣</span>終端機</button><button onclick="showApp('設定','桌面外觀與系統設定。')"><span>⚙️</span>設定</button><button onclick="showApp('說明','這是網頁桌面模擬器，不是完整 Linux 桌面主機。')"><span>❔</span>說明</button></div></aside>
+<script>
+const launcher=document.getElementById('launcher');document.getElementById('apps').onclick=()=>launcher.classList.toggle('show');document.getElementById('activities').onclick=()=>launcher.classList.toggle('show');document.addEventListener('click',e=>{if(!launcher.contains(e.target)&&e.target.id!=='apps'&&e.target.id!=='activities')launcher.classList.remove('show')});function tick(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});document.getElementById('date').textContent=d.toLocaleDateString('zh-TW',{month:'long',day:'numeric',weekday:'short'})}tick();setInterval(tick,1000);function showApp(name,message){document.querySelector('.content').innerHTML='<div class="muted">Ubuntu Web PRO</div><h1>'+name+'</h1><p class="muted">'+message+'</p><button onclick="location.reload()" style="margin-top:18px;padding:9px 16px;border:0;border-radius:9px;background:#e95420;color:white">返回桌面</button>';launcher.classList.remove('show')}
+</script>
+</body>
+</html>
