@@ -28,7 +28,7 @@ PAGE = r"""
 <title>Ubuntu Web PRO</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1d3760 0,transparent 45%),#080e19;color:#edf4ff;font:15px system-ui,-apple-system,sans-serif}
-header{padding:20px 26px;background:#101c30cc;border-bottom:1px solid #ffffff18;backdrop-filter:blur(18px);font-size:22px;font-weight:750;position:sticky;top:0;z-index:2}
+header{padding:20px 26px;background:#101c30cc;border-bottom:1px solid #ffffff18;font-size:22px;font-weight:750;position:sticky;top:0;z-index:2}
 .layout{display:flex;min-height:calc(100vh - 68px)}nav{width:225px;padding:18px;background:#0d1728cc;border-right:1px solid #ffffff12}
 nav button{display:block;width:100%;text-align:left;margin:5px 0;padding:13px 14px;border:1px solid transparent;border-radius:11px;background:transparent;color:#cbd8ec;cursor:pointer}
 nav button:hover,nav button.selected{background:#24466d88;border-color:#6baeff55;color:white}
@@ -82,7 +82,10 @@ async function readFile(name){try{const d=await api('/api/files/'+encodeURICompo
 async function deleteFile(name){if(!confirm('確定刪除 '+name+'？'))return;try{const d=await api('/api/files/'+encodeURIComponent(name),{method:'DELETE'});alert(d.message);loadFiles()}catch(e){alert(e.message)}}
 $('runcommand').onclick=async()=>{try{const d=await api('/api/terminal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({command:$('command').value})});$('output').textContent=d.output||'(沒有輸出)'}catch(e){$('output').textContent=e.message}};
 async function loadSystem(){try{const d=await api('/api/system');$('os').textContent=d.os;$('cores').textContent=d.cores;$('memory').textContent=d.memory;$('python').textContent=d.python;$('totaldisk').textContent=d.disk;$('hostname').textContent=d.hostname}catch(e){}}
-stats();setInterval(stats,3000);
+let statsTimer=null;
+function startStats(){if(statsTimer===null){stats();statsTimer=setInterval(()=>{if(!document.hidden)stats()},10000)}}
+startStats();
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(statsTimer!==null){clearInterval(statsTimer);statsTimer=null}}else{startStats()}});
 </script></body></html>
 """
 
@@ -126,7 +129,7 @@ def get_stats():
     mem = psutil.virtual_memory()
     disk = shutil.disk_usage(WORKSPACE)
     uptime = max(0, int(time.time() - psutil.boot_time()))
-    return jsonify(cpu=psutil.cpu_percent(interval=0.1), ram=mem.percent,
+    return jsonify(cpu=psutil.cpu_percent(interval=None), ram=mem.percent,
                    ram_used=f"{mem.used/1024**3:.2f} GB", ram_total=f"{mem.total/1024**3:.2f} GB",
                    disk=round(disk.used/disk.total*100, 1),
                    disk_used=f"{disk.used/1024**3:.2f} GB", disk_total=f"{disk.total/1024**3:.2f} GB",
